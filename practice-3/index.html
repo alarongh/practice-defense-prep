@@ -175,8 +175,19 @@
       details > div { padding: 0; }
     }
   </style>
+
+  <link rel="stylesheet" href="../practice-nav.css">
 </head>
 <body>
+  <nav class="defense-switcher" aria-label="Проектные работы">
+    <ul class="defense-switcher__list">
+      <li><a href="../" aria-label="Практика 1. Оно тебе надо">Практика 1</a></li>
+      <li><a href="../practice-2/" aria-label="Практика 2. Посмотри в окно">Практика 2</a></li>
+      <li><a href="../practice-3/" aria-current="page" aria-label="Практика 3. Сложно сосредоточиться">Практика 3</a></li>
+      <li><a href="../practice-4/" aria-label="Практика 4. Закрывающий тег">Практика 4</a></li>
+    </ul>
+  </nav>
+
   <header id="top">
     <div class="eyebrow">Практика №3</div>
     <h1>Защита «Сложно сосредоточиться»</h1>
@@ -508,7 +519,7 @@ grid-template-columns: repeat(3, minmax(0, 1fr));</code></pre>
     </section>
   </main>
 
-  <footer><a href="#top">К началу разбора</a> · <a href="../">Первая работа</a> · <a href="../practice-2/">Вторая работа</a></footer>
+  <footer><a href="#top">К началу разбора</a></footer>
   <script>
     const questions = [...document.querySelectorAll("details.question")];
 

@@ -1,0 +1,59 @@
+.defense-switcher {
+  box-sizing: border-box;
+  position: static;
+  margin: 0;
+  padding: 10px max(12px, calc((100% - 1120px) / 2));
+  border: 0;
+  border-radius: 0;
+  background: #e5edf8;
+}
+
+.defense-switcher__list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  max-width: 610px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.defense-switcher__list li {
+  margin: 0;
+  padding: 0;
+}
+
+.defense-switcher a {
+  display: grid;
+  min-height: 44px;
+  place-items: center;
+  padding: 5px 3px;
+  border: 1px solid #879db9;
+  border-radius: 6px;
+  background: #fff;
+  color: #17273e;
+  font: 600 clamp(.77rem, 3.5vw, .95rem)/1.2 "Segoe UI", Arial, sans-serif;
+  text-align: center;
+  text-decoration: none;
+}
+
+.defense-switcher a:hover {
+  background: #f0f5ff;
+}
+
+.defense-switcher a[aria-current="page"] {
+  border-color: #203e66;
+  background: #203e66;
+  color: #fff;
+}
+
+.defense-switcher a:focus-visible {
+  outline: 3px solid #a94d09;
+  outline-offset: 2px;
+}
+
+@media print {
+  .defense-switcher {
+    display: none;
+  }
+}
