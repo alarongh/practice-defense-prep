@@ -449,9 +449,9 @@ grid-template-columns: repeat(3, minmax(0, 1fr));</code></pre>
 
     <section id="git">
       <h2>10. GitHub и проверка</h2>
-      <p>В архиве лежит копия опубликованного коммита <code>27d702d</code> с локальной историей Git. Коммит <code>ebe1aa9</code> содержит вёрстку, <code>c3ab9e6</code> добавляет <code>README.md</code>. В README одна строка с прямой ссылкой на репозиторий.</p>
+      <p>Разбор и ссылки на код привязаны к опубликованному коммиту <code>27d702d</code>. Коммит <code>ebe1aa9</code> содержит вёрстку, <code>c3ab9e6</code> добавляет <code>README.md</code>. В README одна строка с прямой ссылкой на репозиторий.</p>
       <p>Репозиторий открыт публично. Результат локальной проверки и статус в «Ревью» Практикума проверяются отдельно. При показе сдачи используй свежий статус в своём аккаунте.</p>
-      <p><a href="https://github.com/alarongh/slozhno-sosredotochitsya-ad/tree/27d702dac557a8710ee1ec5d3ed7b8bc942ba68d">Версия проекта в архиве</a> · <a href="https://github.com/alarongh/slozhno-sosredotochitsya-ad/actions/runs/45131705476">Запуск GitHub Actions для этой версии</a></p>
+      <p><a href="https://github.com/alarongh/slozhno-sosredotochitsya-ad/tree/27d702dac557a8710ee1ec5d3ed7b8bc942ba68d">Исходники к разбору</a> · <a href="https://github.com/alarongh/slozhno-sosredotochitsya-ad/actions/runs/45131705476">Запуск GitHub Actions для этой версии</a></p>
     </section>
 
     <section id="questions">
@@ -528,11 +528,14 @@ grid-template-columns: repeat(3, minmax(0, 1fr));</code></pre>
       1024: "1024 px. Галерея остаётся мозаикой, меню тем и карточки факторов идут в ряд.",
     };
 
-    document.querySelector("#width-example").addEventListener("change", (event) => {
-      const width = event.target.value;
+    function showLayoutExample() {
+      const width = document.querySelector('[name="example-width"]:checked').value;
       document.querySelector("#layout-tiles").dataset.width = width;
       document.querySelector("#layout-result").textContent = layoutDescriptions[width];
-    });
+    }
+
+    document.querySelector("#width-example").addEventListener("change", showLayoutExample);
+    showLayoutExample();
 
     function showThemeExample() {
       const mode = document.querySelector('[name="example-mode"]:checked').value;
